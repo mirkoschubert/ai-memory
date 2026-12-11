@@ -1,8 +1,10 @@
-// AI Memory – Datenbank-Schicht (node:sqlite, keine Abhängigkeiten)
+// AI Memory - data layer (node:sqlite, no dependencies)
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readdirSync, unlinkSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadConfig } from './config.ts';
+import { migrate } from './migrate.ts';
 
 export const ROOT = process.env.AI_MEMORY_HOME || join(dirname(fileURLToPath(import.meta.url)), '..');
 export const DB_PATH = join(ROOT, 'memory.db');
@@ -10,17 +12,28 @@ const BACKUP_DIR = join(ROOT, 'backups');
 const EXPORT_DIR = join(ROOT, 'export');
 const KEEP_DAYS = Number(process.env.AI_MEMORY_KEEP_BACKUPS || 30);
 
-export const AREAS = ['klicklounge', 'musikuss', 'nebenprojekt', 'gaya', 'eigenes'];
-export const P_STATUS = ['aktiv', 'geplant', 'pausiert', 'gewartet', 'live', 'archiviert'];
-export const I_STATUS = ['neu', 'testen', 'in_umsetzung', 'verworfen', 'umgesetzt'];
+const loaded = loadConfig(ROOT);
+/** Settings from config.json (or defaults); areas are completed below once the database is open. */
+export const CONFIG = loaded.config;
+export const CONFIG_WARNING = loaded.warning;
+
+export const P_STATUS = ['active', 'planned', 'paused', 'maintained', 'live', 'archived'];
+export const I_STATUS = ['new', 'testing', 'in_progress', 'discarded', 'implemented'];
 /** Ideas counted as open everywhere (overview, list_ideas default, weekly routine). */
-export const I_OPEN = ['neu', 'testen', 'in_umsetzung'];
+export const I_OPEN = ['new', 'testing', 'in_progress'];
 export const I_OPEN_SQL = I_OPEN.map(s => `'${s}'`).join(',');
-export const L_KIND = ['arbeitsweise', 'selbermachen', 'struktur', 'prompting', 'technik'];
-export const L_STATUS = ['offen', 'umgesetzt', 'verworfen'];
-export const T_STATUS = ['offen', 'in_arbeit', 'review', 'wartet_limit', 'fehler', 'erledigt', 'verworfen'];
-export const T_ASSIGNEE = ['mirko', 'cowork', 'code'];
+export const L_KIND = ['workflow', 'diy', 'structure', 'prompting', 'tech'];
+export const L_STATUS = ['open', 'applied', 'discarded'];
+export const T_STATUS = ['open', 'in_progress', 'review', 'waiting_limit', 'error', 'done', 'discarded'];
+export const T_ASSIGNEE = ['user', 'cowork', 'code'];
 export const T_MODE = ['plan', 'build', 'build-now'];
+/** Suggested link kinds (links.kind is free text). */
+export const LINK_KINDS = ['part_of', 'uses', 'used_by', 'supports', 'blocks', 'replaces', 'replaced_by', 'inspires', 'related'];
+/** Column defaults applied by upsert: databases created before v2 still carry the old German defaults in their schema. */
+const DEFAULTS: Partial<Record<Table, Fields>> = {
+  projects: { status: 'active' }, ideas: { status: 'new' }, learnings: { status: 'open' },
+  tasks: { status: 'open', assignee: 'user', mode: 'plan' },
+};
 
 export type Table = 'projects' | 'ideas' | 'learnings' | 'tasks';
 /** Field values from MCP arguments (JSON) or code; validated at runtime. */
@@ -50,22 +63,22 @@ PRAGMA busy_timeout = 5000;
 PRAGMA foreign_keys = ON;
 PRAGMA secure_delete = ON;
 CREATE TABLE IF NOT EXISTS projects (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, area TEXT, status TEXT DEFAULT 'aktiv',
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, area TEXT, status TEXT DEFAULT 'active',
   prio INTEGER, summary TEXT, next_step TEXT, last_activity TEXT, paths TEXT, tags TEXT,
   created TEXT DEFAULT (date('now')), updated TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS ideas (
   id TEXT PRIMARY KEY, title TEXT NOT NULL, pitch TEXT, area TEXT, project TEXT,
-  status TEXT DEFAULT 'neu', gain INTEGER, effort INTEGER, cost INTEGER, fit INTEGER, verdict TEXT,
+  status TEXT DEFAULT 'new', gain INTEGER, effort INTEGER, cost INTEGER, fit INTEGER, verdict TEXT,
   created TEXT DEFAULT (date('now')), updated TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS learnings (
-  id TEXT PRIMARY KEY, kind TEXT, text TEXT NOT NULL, source TEXT, status TEXT DEFAULT 'offen',
+  id TEXT PRIMARY KEY, kind TEXT, text TEXT NOT NULL, source TEXT, status TEXT DEFAULT 'open',
   created TEXT DEFAULT (date('now')), updated TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS log (
   n INTEGER PRIMARY KEY AUTOINCREMENT, ref TEXT NOT NULL, date TEXT DEFAULT (date('now')), text TEXT NOT NULL, source TEXT);
 CREATE TABLE IF NOT EXISTS links (
   a TEXT NOT NULL, b TEXT NOT NULL, kind TEXT NOT NULL, note TEXT, PRIMARY KEY (a, b, kind));
 CREATE TABLE IF NOT EXISTS tasks (
-  id TEXT PRIMARY KEY, title TEXT NOT NULL, project TEXT, due TEXT, status TEXT DEFAULT 'offen', note TEXT,
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, project TEXT, due TEXT, status TEXT DEFAULT 'open', note TEXT,
   created TEXT DEFAULT (date('now')), updated TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 CREATE INDEX IF NOT EXISTS log_ref ON log(ref);
@@ -73,7 +86,7 @@ CREATE INDEX IF NOT EXISTS log_ref ON log(ref);
 
 // Migration v1.3: runner columns on tasks (added only if missing, existing rows stay valid)
 const TASK_MIGRATION = [
-  ['assignee', "TEXT DEFAULT 'mirko'"], ['location', 'TEXT'], ['mode', "TEXT DEFAULT 'plan'"],
+  ['assignee', "TEXT DEFAULT 'user'"], ['location', 'TEXT'], ['mode', "TEXT DEFAULT 'plan'"],
   ['done', 'TEXT'], ['result', 'TEXT'], ['branch', 'TEXT'], ['session_id', 'TEXT'],
   ['not_before', 'TEXT'], ['attempts', 'INTEGER DEFAULT 0'],
 ];
@@ -81,6 +94,16 @@ const TASK_MIGRATION = [
   const have = new Set(db.prepare('PRAGMA table_info(tasks)').all().map(c => c.name as string));
   for (const [col, type] of TASK_MIGRATION) if (!have.has(col)) db.exec(`ALTER TABLE tasks ADD COLUMN ${col} ${type}`);
 }
+
+// Data migrations (German -> English values etc.), with a backup before anything changes.
+export const MIGRATION = migrate(db, tag => vacuumInto(join(BACKUP_DIR, `memory-${tag}-${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.db`)));
+
+// Without config.json, areas already used in the data stay valid (label = id), so nothing breaks before setup.
+if (CONFIG_WARNING) {
+  const used = db.prepare("SELECT area FROM projects WHERE area IS NOT NULL AND area != '' UNION SELECT area FROM ideas WHERE area IS NOT NULL AND area != ''").all().map(r => String(r.area));
+  for (const id of used) if (!CONFIG.areas.some(a => a.id === id)) CONFIG.areas.push({ id, label: id, color: '#9a9aa6' });
+}
+export const AREAS = CONFIG.areas.map(a => a.id);
 
 const COLS: Record<Table, string[]> = {
   projects: ['name', 'area', 'status', 'prio', 'summary', 'next_step', 'last_activity', 'paths', 'tags'],
@@ -98,17 +121,17 @@ export function slug(s: unknown): string {
 
 function check(field: string, value: unknown, allowed: readonly string[]) {
   if (value == null || value === '') return;
-  if (!allowed.includes(value as string)) throw new Error(`${field} muss eines von [${allowed.join(', ')}] sein, nicht "${value}"`);
+  if (!allowed.includes(value as string)) throw new Error(`${field} must be one of [${allowed.join(', ')}], not "${value}"`);
 }
 
 function validate(table: Table, f: Fields) {
   if (table === 'projects') { check('area', f.area, AREAS); check('status', f.status, P_STATUS); }
   if (table === 'ideas') { check('area', f.area, AREAS); check('status', f.status, I_STATUS);
-    for (const k of ['gain', 'effort', 'cost', 'fit']) if (f[k] != null && !(f[k] >= 1 && f[k] <= 5)) throw new Error(`${k} muss 1–5 sein`); }
+    for (const k of ['gain', 'effort', 'cost', 'fit']) if (f[k] != null && !(f[k] >= 1 && f[k] <= 5)) throw new Error(`${k} must be 1-5`); }
   if (table === 'learnings') { check('kind', f.kind, L_KIND); check('status', f.status, L_STATUS); }
   if (table === 'tasks') { check('status', f.status, T_STATUS); check('assignee', f.assignee, T_ASSIGNEE); check('mode', f.mode, T_MODE);
-    if (f.due != null && f.due !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(f.due)) throw new Error('due als JJJJ-MM-TT'); }
-  if (f.prio != null && !(Number.isInteger(f.prio) && f.prio >= 1 && f.prio <= 5)) throw new Error('prio muss 1 (höchste) bis 5 sein');
+    if (f.due != null && f.due !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(f.due)) throw new Error('due must be YYYY-MM-DD'); }
+  if (f.prio != null && !(Number.isInteger(f.prio) && f.prio >= 1 && f.prio <= 5)) throw new Error('prio must be 1 (highest) to 5');
 }
 
 function norm(v: unknown) { return Array.isArray(v) ? v.join(', ') : v; }
@@ -116,11 +139,12 @@ function norm(v: unknown) { return Array.isArray(v) ? v.join(', ') : v; }
 export function exists(table: Table, id: string): boolean { return !!db.prepare(`SELECT 1 FROM ${table} WHERE id = ?`).get(id); }
 
 export function nextId(table: Table, prefix: string): string {
-  const row = db.prepare(`SELECT id FROM ${table} WHERE id LIKE ? ORDER BY CAST(substr(id, ?) AS INTEGER) DESC LIMIT 1`).get(prefix + '%', prefix.length + 1) as { id: string } | undefined;
+  // Only ids with a numeric suffix count (idea-12, not idea-draft).
+  const row = db.prepare(`SELECT id FROM ${table} WHERE id LIKE ?1 AND substr(id, ?2) != '' AND substr(id, ?2) NOT GLOB '*[^0-9]*' ORDER BY CAST(substr(id, ?2) AS INTEGER) DESC LIMIT 1`).get(prefix + '%', prefix.length + 1) as { id: string } | undefined;
   return prefix + ((row ? parseInt(row.id.slice(prefix.length)) : 0) + 1);
 }
 
-/** Legt an oder ändert (nur übergebene Felder). */
+/** Creates or updates (only the given fields). */
 export function upsert(table: Table, id: string, fields: Fields) {
   const f: Fields = {};
   for (const c of COLS[table]) if (fields[c] !== undefined) f[c] = norm(fields[c]);
@@ -136,7 +160,8 @@ export function upsert(table: Table, id: string, fields: Fields) {
     return { id, changed: true, created: false };
   }
   const need = table === 'projects' ? 'name' : (table === 'ideas' || table === 'tasks') ? 'title' : 'text';
-  if (!f[need]) throw new Error(`Neuer Eintrag braucht "${need}"`);
+  if (!f[need]) throw new Error(`A new entry needs "${need}"`);
+  for (const [k, v] of Object.entries(DEFAULTS[table] ?? {})) if (f[k] == null || f[k] === '') f[k] = v;
   const keys = ['id', ...Object.keys(f)];
   db.prepare(`INSERT INTO ${table} (${keys.join(', ')}) VALUES (${keys.map(() => '?').join(', ')})`).run(id, ...Object.values(f));
   markDirty();
@@ -161,12 +186,12 @@ export function unlink(a: string, b: string, kind?: string) {
 
 /** Deletes a learning for good (secure_delete is on), incl. its links. Logs without the text. */
 export function deleteLearning(id: string) {
-  if (!exists('learnings', id)) throw new Error(`Unbekanntes Learning "${id}"`);
+  if (!exists('learnings', id)) throw new Error(`Unknown learning "${id}"`);
   db.exec('BEGIN');
   try {
     db.prepare('DELETE FROM learnings WHERE id = ?').run(id);
     db.prepare('DELETE FROM links WHERE a = ? OR b = ?').run(id, id);
-    db.prepare('INSERT INTO log (ref, text, source) VALUES (?, ?, ?)').run(id, `Learning ${id} gelöscht (App)`, 'app');
+    db.prepare('INSERT INTO log (ref, text, source) VALUES (?, ?, ?)').run(id, `Learning ${id} deleted (app)`, 'app');
     db.exec('COMMIT');
   } catch (e) { db.exec('ROLLBACK'); throw e; }
   db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); // also clear the old pages from the WAL file
@@ -201,16 +226,22 @@ export function backup(force = false) {
   const day = new Date().toISOString().slice(0, 10);
   const dbFile = join(BACKUP_DIR, `memory-${day}.db`);
   if (!force && !dirty && existsSync(dbFile)) return null;
-  // aktueller Stand (git-freundlich) + Tageskopie
+  // current state (git-friendly) + daily copy
   const json = writeExport();
   writeFileSync(join(BACKUP_DIR, `memory-${day}.json`), json);
-  const tmpDb = dbFile + '.tmp';
-  if (existsSync(tmpDb)) unlinkSync(tmpDb);
-  db.exec(`VACUUM INTO '${tmpDb.replace(/'/g, "''")}'`);
-  renameSync(tmpDb, dbFile);
+  vacuumInto(dbFile);
   dirty = false;
   rotate();
   return dbFile;
+}
+
+/** Consistent copy of the database to file (via a temp file, so a crash never leaves a half-written backup). */
+function vacuumInto(file: string) {
+  const tmp = file + '.tmp';
+  if (existsSync(tmp)) unlinkSync(tmp);
+  db.exec(`VACUUM INTO '${tmp.replace(/'/g, "''")}'`);
+  renameSync(tmp, file);
+  return file;
 }
 
 function rotate() {

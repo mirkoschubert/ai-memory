@@ -1,6 +1,6 @@
 #!/bin/zsh
-# Startet den MCP-Server mit der Node-Version aus ../.node-version (via fnm).
-# Wird von Claude Code, der Desktop-App und der Wochenroutine aufgerufen – ohne Login-Shell.
+# Starts the MCP server with the Node version from ../.node-version (via fnm, if installed).
+# Called by Claude Code, the desktop app, the runner and the weekly routine - without a login shell.
 DIR="${0:A:h}"
 export PATH="$HOME/.homebrew/bin:/opt/homebrew/bin:/usr/local/bin:$HOME/.local/share/fnm:$HOME/.fnm:$HOME/.cargo/bin:/usr/bin:/bin:$PATH"
 if command -v fnm >/dev/null 2>&1; then

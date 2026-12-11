@@ -1,6 +1,10 @@
 {
   "name": "ai-memory",
+  "version": "2.0.0",
+  "description": "Local memory for AI agents: SQLite + a dependency-free MCP server, task runner and dashboard app",
   "private": true,
+  "license": "MIT",
+  "author": "Mirko Schubert",
   "type": "module",
   "engines": {
     "node": ">=22.18"

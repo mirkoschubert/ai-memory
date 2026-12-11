@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: install.sh replaces __AI_MEMORY_DIR__ and installs it to ~/Library/LaunchAgents. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai-memory.runner</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>__AI_MEMORY_DIR__/runner/run.sh</string></array>
+  <!-- every 5 minutes, around the clock -->
+  <key>StartInterval</key><integer>300</integer>
+  <!-- build-now: save_task touches this file -->
+  <key>WatchPaths</key>
+  <array><string>__AI_MEMORY_DIR__/runner/trigger</string></array>
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>__AI_MEMORY_DIR__/runner/launchd.out</string>
+  <key>StandardErrorPath</key><string>__AI_MEMORY_DIR__/runner/launchd.err</string>
+</dict>
+</plist>

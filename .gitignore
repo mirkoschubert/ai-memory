@@ -1,15 +1,14 @@
-# Runtime state (never versioned)
-memory.db
-memory.db-*
+# Runtime state and personal settings (never versioned)
+config.json
+memory.db*
 backups/
+export/
+moves/
 routine/reports/
 runner/logs/
 runner/lock
 runner/trigger
 runner/launchd.err
 runner/launchd.out
-.DS_Store
-moves/
 node_modules/
-memory.db*
-export/
+.DS_Store

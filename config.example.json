@@ -1,0 +1,16 @@
+{
+  "user": {
+    "name": "Alex",
+    "about": "Freelance web developer, a few side projects, little spare time."
+  },
+  "language": "en",
+  "areas": [
+    { "id": "work", "label": "Work", "color": "#4fd1a5" },
+    { "id": "clients", "label": "Clients", "color": "#ff8fb1" },
+    { "id": "side", "label": "Side projects", "color": "#f2a541" },
+    { "id": "personal", "label": "Personal", "color": "#7aa2ff" }
+  ],
+  "paths": {
+    "projects": "~/Projects"
+  }
+}

@@ -6,7 +6,8 @@ import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { DatabaseSync } from 'node:sqlite';
-import { ROOT, exists } from '../server/db.ts';
+import { ROOT, CONFIG, exists } from '../server/db.ts';
+import { replyIn } from '../server/config.ts';
 import type { Project, Task } from '../server/db.ts';
 
 /** A task row or the subset of fields a caller has (tests pass partial tasks). */
@@ -29,15 +30,15 @@ export const CACHE_DIR = join(RUNNER_HOME, 'cache');
 export const MODEL = process.env.RUNNER_MODEL || 'claude-opus-5-5';
 export const TIMEOUT_MIN = Number(process.env.RUNNER_TIMEOUT_MIN || 90);
 export const LIMIT_RETRY_MIN = 30;
-export const RESUME_PROMPT = 'Mach dort weiter, wo du aufgehört hast.';
+export const RESUME_PROMPT = 'Continue where you left off.';
 
 export const branchOf = (id: string) => 'claude/' + String(id).replace(/[^A-Za-z0-9._-]/g, '-');
 export const worktreeOf = (id: string) => join(RUNNER_HOME, 'worktrees', String(id).replace(/[^A-Za-z0-9._-]/g, '-'));
 /** Discarded branches are renamed, not deleted. */
-export const discardedBranchOf = (id: string) => 'claude/verworfen/' + String(id).replace(/[^A-Za-z0-9._-]/g, '-');
+export const discardedBranchOf = (id: string) => 'claude/discarded/' + String(id).replace(/[^A-Za-z0-9._-]/g, '-');
 /** Appended to the result by a merge through save_task (merge: true); only then is the branch deleted on cleanup. */
-export const MERGED_NOTE = 'Übernommen als';
-export const MERGED_RE = /\n*Übernommen als [0-9a-f]{4,40}$/;
+export const MERGED_NOTE = 'Merged as';
+export const MERGED_RE = /\n*Merged as [0-9a-f]{4,40}$/;
 
 /** Log ref for a task: its project if it exists, else the task itself. */
 export const logRef = (t: Pick<Task, 'id' | 'project'>) => (t.project && exists('projects', t.project)) ? t.project : t.id;
@@ -53,38 +54,38 @@ export function defaultBranch(repo: string) {
   return git(repo, 'rev-parse', '--abbrev-ref', 'HEAD');
 }
 
-/** Next task to run: build-now, then build, then plan; oldest first. Includes wartet_limit tasks whose wait is over. */
+/** Next task to run: build-now, then build, then plan; oldest first. Includes waiting_limit tasks whose wait is over. */
 export function pickTask(db: DatabaseSync, now = new Date(), taskId?: string): Task | null {
   if (taskId) return (db.prepare("SELECT rowid AS _rowid, * FROM tasks WHERE id = ? AND assignee = 'code'").get(taskId) as Task | undefined) ?? null;
   return (db.prepare(`SELECT rowid AS _rowid, * FROM tasks
-    WHERE assignee = 'code' AND status IN ('offen', 'wartet_limit')
+    WHERE assignee = 'code' AND status IN ('open', 'waiting_limit')
       AND (not_before IS NULL OR not_before = '' OR not_before <= ?)
     ORDER BY CASE mode WHEN 'build-now' THEN 0 WHEN 'build' THEN 1 ELSE 2 END, created, rowid
     LIMIT 1`).get(now.toISOString()) as Task | undefined) ?? null;
 }
 
-/** A wartet_limit task with a stored session continues that session. */
-export const shouldResume = (task: TaskLike) => task.status === 'wartet_limit' && !!task.session_id;
+/** A waiting_limit task with a stored session continues that session. */
+export const shouldResume = (task: TaskLike) => task.status === 'waiting_limit' && !!task.session_id;
 
 export function buildPrompt(task: TaskLike, project: Project | null | undefined, branch: string, install?: InstallResult | null) {
   const plan = task.mode === 'plan';
   const lines = [
-    'Du arbeitest als Hintergrund-Runner für Mirko an einer Code-Aufgabe. Niemand beantwortet Rückfragen: entscheide selbst sinnvoll und halte Annahmen im Bericht fest. Antworte auf Deutsch, Code und Commit-Nachrichten auf Englisch.',
+    `You are working as a background runner for ${CONFIG.user.name} on a code task. Nobody answers questions: make sensible decisions yourself and record assumptions in the report. ${replyIn(CONFIG.language)}; code and commit messages in English.`,
     '',
-    `Aufgabe ${task.id}: ${task.title}`,
-    task.note ? `Beschreibung: ${task.note}` : null,
-    task.done ? `Fertig, wenn: ${task.done}` : null,
-    project ? `Projekt: ${project.name}${project.summary ? ' - ' + project.summary : ''}${project.next_step ? ` (nächster Schritt laut Gedächtnis: ${project.next_step})` : ''}` : null,
-    task.result ? `\nErgebnis des vorherigen Laufs (Plan oder Bericht):\n${task.result}\n` : null,
-    `Arbeitsverzeichnis: ein Git-Worktree auf Branch ${branch}. Arbeite nur hier. Netzwerk gibt es nur zu Paket-Registries; kein git push, keine Remotes ändern.`,
+    `Task ${task.id}: ${task.title}`,
+    task.note ? `Description: ${task.note}` : null,
+    task.done ? `Done when: ${task.done}` : null,
+    project ? `Project: ${project.name}${project.summary ? ' - ' + project.summary : ''}${project.next_step ? ` (next step according to the memory: ${project.next_step})` : ''}` : null,
+    task.result ? `\nResult of the previous run (plan or report):\n${task.result}\n` : null,
+    `Working directory: a git worktree on branch ${branch}. Work only here. Network access is limited to package registries; no git push, do not change remotes.`,
     plan ? null : installPrompt(install),
     '',
     plan
-      ? 'Erstelle NUR einen Umsetzungsplan, ändere nichts. Lies den Code, prüfe Annahmen, nenne betroffene Dateien, Schritte, Risiken und wie das Fertig-Kriterium geprüft wird. Gib den vollständigen Plan als letzte Textantwort aus (nicht nur über ExitPlanMode).'
-      : 'Setze die Aufgabe um. Kleine, nachvollziehbare Änderungen, bestehenden Stil beibehalten. Prüfe das Fertig-Kriterium (Tests, Linter, Build laufen lassen). Committe NICHT selbst (kein git add, kein git commit): das übernimmt der Runner nach dem Lauf. Kein Push.',
+      ? 'Write ONLY an implementation plan, change nothing. Read the code, check assumptions, name the affected files, steps, risks and how the definition of done will be checked. Output the complete plan as your last text reply (not only via ExitPlanMode).'
+      : 'Implement the task. Small, traceable changes, keep the existing style. Check the definition of done (run tests, linter, build). Do NOT commit yourself (no git add, no git commit): the runner does that after the run. No push.',
     '',
-    `Schließe mit einem Bericht (höchstens 15 Zeilen): ${plan ? 'Plan in Kurzform, offene Fragen' : 'was geändert wurde, Ergebnis des Fertig-Kriteriums, Annahmen, offene Punkte'}.`,
-    plan ? null : 'Die allerletzte Zeile des Berichts lautet genau "COMMIT: <Nachricht>", mit einer einzeiligen englischen Conventional-Commit-Nachricht (z. B. "COMMIT: feat: add csv export").',
+    `Finish with a report (at most 15 lines): ${plan ? 'the plan in short, open questions' : 'what was changed, result of the definition of done, assumptions, open points'}.`,
+    plan ? null : 'The very last line of the report is exactly "COMMIT: <message>", with a one-line English Conventional Commit message (e.g. "COMMIT: feat: add csv export").',
   ];
   return lines.filter(l => l != null).join('\n');
 }
@@ -98,7 +99,7 @@ export function buildSettings({ mode, gitCommonDir }: { mode?: string | null; gi
     // Read-only: git status/diff/log inside the worktree need the shared git dir (it lives under the denied ~/Projects).
     // Commits are made by run.ts outside the sandbox, so nothing here needs write access.
     fs.allowRead = [...(fs.allowRead || []), gitCommonDir];
-    // Defense in depth: hooks and config would let a run execute code or add remotes in Mirko's repo.
+    // Defense in depth: hooks and config would let a run execute code or add remotes in the user's repo.
     const locked = [join(gitCommonDir, 'hooks'), join(gitCommonDir, 'config')];
     fs.denyWrite = [...(fs.denyWrite || []), ...locked];
     // Permission rules use "//" for absolute paths; gitCommonDir already starts with "/".
@@ -183,7 +184,7 @@ export function installDeps(dir: string, base?: string | null, exec: InstallExec
   const command = [p.cmd, ...p.args].join(' ');
   if (base) {
     let files: string[];
-    try { files = packageConfigChanges(dir, base); } catch (e) { files = ['(Prüfung fehlgeschlagen: ' + String(e.message).trim().slice(0, 300) + ')']; }
+    try { files = packageConfigChanges(dir, base); } catch (e) { files = ['(check failed: ' + String(e.message).trim().slice(0, 300) + ')']; }
     if (files.length) return { status: 'skipped', command, files };
   }
   let r: ReturnType<InstallExec>;
@@ -191,28 +192,28 @@ export function installDeps(dir: string, base?: string | null, exec: InstallExec
   return r.code === 0 ? { status: 'ok', command } : { status: 'failed', command, output: (r.output || `Exit ${r.code}`).trim().slice(-2000) };
 }
 
-export const INSTALL_NONE_NOTE = 'Kein Lockfile gefunden, keine Abhängigkeiten installiert.';
+export const INSTALL_NONE_NOTE = 'No lockfile found, no dependencies installed.';
 
-export const INSTALL_SKIPPED_NOTE = 'Paketmanager-Konfiguration im Branch geändert, Installation übersprungen - bitte prüfen';
+export const INSTALL_SKIPPED_NOTE = 'Package manager configuration changed on the branch, install skipped - please review';
 const skippedNote = (r: InstallResult) => `${INSTALL_SKIPPED_NOTE}: ${(r.files || []).join(', ')}`;
 
 /** Line for the task result; null when the install succeeded (nothing to review). */
 export function installNote(r: InstallResult | null | undefined) {
   if (r?.status === 'none') return INSTALL_NONE_NOTE;
   if (r?.status === 'skipped') return skippedNote(r);
-  if (r?.status === 'failed') return `Abhängigkeiten konnten nicht installiert werden (${r.command}):\n${r.output}`;
+  if (r?.status === 'failed') return `Dependencies could not be installed (${r.command}):\n${r.output}`;
   return null;
 }
 
-const NO_NEW_PACKAGES = 'Füge keine Pakete hinzu und ändere keine Lockfiles; schlage nötige Pakete stattdessen im Bericht vor.';
+const NO_NEW_PACKAGES = 'Do not add packages or change lockfiles; suggest needed packages in the report instead.';
 
 /** Prompt line about the dependency state (build runs only). */
 export function installPrompt(r: InstallResult | null | undefined) {
   if (!r) return null;
-  if (r.status === 'ok') return `Abhängigkeiten sind installiert (${r.command}), aber ohne Build-Skripte: native Module sind evtl. ungebaut. ${NO_NEW_PACKAGES}`;
-  if (r.status === 'failed') return `Abhängigkeiten konnten nicht installiert werden (${r.command}); die Fehlerausgabe steht im Ergebnis. Prüfe, was ohne sie geht, und nenne es im Bericht. ${NO_NEW_PACKAGES}`;
-  if (r.status === 'skipped') return `${skippedNote(r)}. Installierte Abhängigkeiten können fehlen oder veraltet sein; prüfe, was ohne sie geht, und nenne es im Bericht. ${NO_NEW_PACKAGES}`;
-  return `Kein Lockfile gefunden, es wurden keine Abhängigkeiten installiert. ${NO_NEW_PACKAGES}`;
+  if (r.status === 'ok') return `Dependencies are installed (${r.command}), but without build scripts: native modules may be unbuilt. ${NO_NEW_PACKAGES}`;
+  if (r.status === 'failed') return `Dependencies could not be installed (${r.command}); the error output is in the result. Check what works without them and say so in the report. ${NO_NEW_PACKAGES}`;
+  if (r.status === 'skipped') return `${skippedNote(r)}. Installed dependencies may be missing or outdated; check what works without them and say so in the report. ${NO_NEW_PACKAGES}`;
+  return `No lockfile found, no dependencies were installed. ${NO_NEW_PACKAGES}`;
 }
 
 export const shellQuote = (a: string) => /^[A-Za-z0-9_\/.:=,@+-]+$/.test(a) ? a : `'${String(a).replace(/'/g, `'\\''`)}'`;
@@ -271,19 +272,19 @@ export function commitChanges(wt: string, message: string): CommitResult {
   }
 }
 
-export const CLEAN_NOTE = 'Kein neuer Commit - Worktree war sauber';
+export const CLEAN_NOTE = 'No new commit - worktree was clean';
 
 /** Result text after a build run: report without the COMMIT line, then what the runner did with the worktree. */
 export function buildResult(report: string, commit: CommitResult, wt: string) {
   const parts = [stripCommitLine(report).slice(0, 6000)];
   if (commit.committed) parts.push(`Commit ${commit.hash}: ${commit.message}`);
   else if (commit.empty) parts.push(CLEAN_NOTE);
-  else if (commit.error) parts.push(`Commit fehlgeschlagen, Änderungen liegen uncommittet in ${wt}:\n${commit.error}`);
+  else if (commit.error) parts.push(`Commit failed, changes are left uncommitted in ${wt}:\n${commit.error}`);
   return { parts, failed: !!commit.error };
 }
 
 export const HOOK_CONFIG_RE = /(^|\/)(\.husky\/|\.githooks\/|\.?lefthook(-local)?\.ya?ml$|\.pre-commit-config\.ya?ml$)/;
-export const HOOK_WARNING = 'Achtung: Hook-/Script-Konfiguration geändert - vor dem Ausführen prüfen';
+export const HOOK_WARNING = 'Warning: hook/script configuration changed - review before running';
 
 /** Files on the branch (base...HEAD) that configure hooks or change package.json "scripts". Only a hint for the review. */
 export function hookConfigChanges(wt: string, base: string) {

@@ -1,4 +1,4 @@
-// Aktualisiert last_activity aller Projekte aus Git (letzter Commit) bzw. Änderungsdatum der Pfade. Ohne KI.
+// Updates last_activity of all projects from git (last commit) or the modification date of their paths. No AI.
 import { db, markDirty, backup } from '../server/db.ts';
 import type { Project } from '../server/db.ts';
 import { execFileSync } from 'node:child_process';
@@ -26,4 +26,4 @@ for (const p of db.prepare("SELECT id, paths, last_activity FROM projects WHERE 
   }
 }
 if (changed) { markDirty(); backup(true); }
-console.log(`last_activity aktualisiert: ${changed} Projekt(e)`);
+console.log(`last_activity updated: ${changed} project(s)`);
