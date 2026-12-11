@@ -1,0 +1,1094 @@
+{
+ "_anchor": "2026-12-11",
+ "config": {
+  "areas": [
+   {
+    "id": "client",
+    "label": "Client work",
+    "color": "#4fd1a5"
+   },
+   {
+    "id": "music",
+    "label": "Music",
+    "color": "#ff8fb1"
+   },
+   {
+    "id": "side",
+    "label": "Side projects",
+    "color": "#7aa2ff"
+   }
+  ],
+  "user": {
+   "name": "Alex",
+   "about": "web developer and musician"
+  },
+  "language": "auto"
+ },
+ "projects": [
+  {
+   "id": "harbor-website",
+   "name": "Harbor Website",
+   "area": "client",
+   "status": "active",
+   "prio": 1,
+   "summary": "Relaunch of a small harbour museum website.",
+   "next_step": "Finish the events template",
+   "last_activity": "2026-12-10",
+   "paths": "/projects/harbor-website",
+   "tags": "wordpress",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "bakery-shop",
+   "name": "Bakery Shop",
+   "area": "client",
+   "status": "active",
+   "prio": 2,
+   "summary": "Online pre-orders for a local bakery.",
+   "next_step": "Test checkout with the client",
+   "last_activity": "2026-09-27",
+   "paths": "/projects/bakery-shop",
+   "tags": "shop",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "clinic-portal",
+   "name": "Clinic Portal",
+   "area": "client",
+   "status": "planned",
+   "prio": null,
+   "summary": "Appointment portal, waiting for the offer to be accepted.",
+   "next_step": "Send revised estimate",
+   "last_activity": "2026-11-29",
+   "paths": "",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "studio-site",
+   "name": "Studio Site",
+   "area": "client",
+   "status": "live",
+   "prio": 4,
+   "summary": "Portfolio site of a design studio.",
+   "next_step": "",
+   "last_activity": "2026-11-01",
+   "paths": "/projects/studio-site",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "old-intranet",
+   "name": "Old Intranet",
+   "area": "client",
+   "status": "archived",
+   "prio": null,
+   "summary": "Replaced by the new portal.",
+   "next_step": "",
+   "last_activity": "2025-11-06",
+   "paths": "",
+   "tags": "no-move",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "second-album",
+   "name": "Second Album",
+   "area": "music",
+   "status": "active",
+   "prio": 2,
+   "summary": "Ten songs, mixing in progress.",
+   "next_step": "Mix track 4",
+   "last_activity": "2026-12-08",
+   "paths": "/music/second-album",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "live-set",
+   "name": "Live Set",
+   "area": "music",
+   "status": "paused",
+   "prio": null,
+   "summary": "Ableton live set for small venues.",
+   "next_step": "",
+   "last_activity": "2026-08-13",
+   "paths": "",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "sample-pack",
+   "name": "Sample Pack",
+   "area": "music",
+   "status": "planned",
+   "prio": 5,
+   "summary": "Drum samples for sale.",
+   "next_step": "Record kick variations",
+   "last_activity": "2026-09-12",
+   "paths": "",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "ai-memory",
+   "name": "AI Memory",
+   "area": "side",
+   "status": "active",
+   "prio": 3,
+   "summary": "Local memory for AI agents.",
+   "next_step": "Port dashboard to React",
+   "last_activity": "2026-12-11",
+   "paths": "/code/ai-memory",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "recipe-app",
+   "name": "Recipe App",
+   "area": "side",
+   "status": "maintained",
+   "prio": null,
+   "summary": "Family recipe collection.",
+   "next_step": "",
+   "last_activity": "2026-05-25",
+   "paths": "/code/recipe-app",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "garden-sensor",
+   "name": "Garden Sensor",
+   "area": "side",
+   "status": "active",
+   "prio": null,
+   "summary": "Soil moisture sensor with a small dashboard.",
+   "next_step": "Order sensors",
+   "last_activity": "2026-11-21",
+   "paths": "/code/garden-sensor",
+   "tags": "",
+   "created": "2026-02-14 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  }
+ ],
+ "ideas": [
+  {
+   "id": "idea-1",
+   "title": "Newsletter for the museum",
+   "pitch": "Monthly mail with events.",
+   "area": "client",
+   "project": "harbor-website",
+   "status": "new",
+   "gain": 4,
+   "effort": 2,
+   "cost": 1,
+   "fit": 4,
+   "verdict": "",
+   "created": "2026-09-02 10:00:00",
+   "updated": "2026-11-11 10:00:00"
+  },
+  {
+   "id": "idea-2",
+   "title": "Bread subscription",
+   "pitch": "Weekly bread box.",
+   "area": "client",
+   "project": "bakery-shop",
+   "status": "testing",
+   "gain": 5,
+   "effort": 3,
+   "cost": 2,
+   "fit": 4,
+   "verdict": "",
+   "created": "2026-09-09 10:00:00",
+   "updated": "2026-11-14 10:00:00"
+  },
+  {
+   "id": "idea-3",
+   "title": "Stem videos",
+   "pitch": "Short videos showing single tracks.",
+   "area": "music",
+   "project": "second-album",
+   "status": "in_progress",
+   "gain": 3,
+   "effort": 3,
+   "cost": 1,
+   "fit": 3,
+   "verdict": "",
+   "created": "2026-09-16 10:00:00",
+   "updated": "2026-11-17 10:00:00"
+  },
+  {
+   "id": "idea-4",
+   "title": "Voice input for the memory",
+   "pitch": "Dictate notes from the phone.",
+   "area": "side",
+   "project": "ai-memory",
+   "status": "new",
+   "gain": null,
+   "effort": null,
+   "cost": null,
+   "fit": null,
+   "verdict": "",
+   "created": "2026-09-23 10:00:00",
+   "updated": "2026-11-20 10:00:00"
+  },
+  {
+   "id": "idea-5",
+   "title": "Plant watering reminder",
+   "pitch": "Push message when the soil is dry.",
+   "area": "side",
+   "project": "garden-sensor",
+   "status": "new",
+   "gain": 3,
+   "effort": 2,
+   "cost": 2,
+   "fit": 2,
+   "verdict": "",
+   "created": "2026-09-30 10:00:00",
+   "updated": "2026-11-23 10:00:00"
+  },
+  {
+   "id": "idea-6",
+   "title": "Vinyl edition",
+   "pitch": "Small vinyl run of the album.",
+   "area": "music",
+   "project": "second-album",
+   "status": "discarded",
+   "gain": 2,
+   "effort": 5,
+   "cost": 5,
+   "fit": 2,
+   "verdict": "Too expensive for now.",
+   "created": "2026-10-07 10:00:00",
+   "updated": "2026-11-26 10:00:00"
+  },
+  {
+   "id": "idea-7",
+   "title": "Weekly review routine",
+   "pitch": "Automatic weekly summary.",
+   "area": "side",
+   "project": "ai-memory",
+   "status": "implemented",
+   "gain": 4,
+   "effort": 2,
+   "cost": 1,
+   "fit": 5,
+   "verdict": "Runs every Monday.",
+   "created": "2026-10-14 10:00:00",
+   "updated": "2026-11-29 10:00:00"
+  },
+  {
+   "id": "idea-8",
+   "title": "Accessibility check service",
+   "pitch": "Small audit offer for clients.",
+   "area": "client",
+   "project": null,
+   "status": "new",
+   "gain": 4,
+   "effort": 3,
+   "cost": 1,
+   "fit": 5,
+   "verdict": "",
+   "created": "2026-10-21 10:00:00",
+   "updated": "2026-12-02 10:00:00"
+  }
+ ],
+ "learnings": [
+  {
+   "id": "learn-1",
+   "kind": "workflow",
+   "text": "Write the next step before closing a project for the day.",
+   "source": "weekly review",
+   "status": "open",
+   "created": "2026-07-14 10:00:00",
+   "updated": "2026-07-14 10:00:00"
+  },
+  {
+   "id": "learn-2",
+   "kind": "tech",
+   "text": "Run migrations inside one transaction and back up first.",
+   "source": "ai-memory",
+   "status": "open",
+   "created": "2026-08-03 10:00:00",
+   "updated": "2026-08-03 10:00:00"
+  },
+  {
+   "id": "learn-3",
+   "kind": "prompting",
+   "text": "Give Claude the definition of done up front.",
+   "source": "runner",
+   "status": "open",
+   "created": "2026-08-23 10:00:00",
+   "updated": "2026-08-23 10:00:00"
+  },
+  {
+   "id": "learn-4",
+   "kind": "structure",
+   "text": "One folder per client, archive by year.",
+   "source": "",
+   "status": "open",
+   "created": "2026-09-12 10:00:00",
+   "updated": "2026-09-12 10:00:00"
+  },
+  {
+   "id": "learn-5",
+   "kind": "diy",
+   "text": "Label cables on both ends.",
+   "source": "studio",
+   "status": "open",
+   "created": "2026-10-02 10:00:00",
+   "updated": "2026-10-02 10:00:00"
+  },
+  {
+   "id": "learn-6",
+   "kind": "tech",
+   "text": "Inline fonts only in the subsets you need.",
+   "source": "dashboard",
+   "status": "open",
+   "created": "2026-10-22 10:00:00",
+   "updated": "2026-10-22 10:00:00"
+  },
+  {
+   "id": "learn-7",
+   "kind": "workflow",
+   "text": "Batch small client requests into one slot per week.",
+   "source": "",
+   "status": "open",
+   "created": "2026-11-11 10:00:00",
+   "updated": "2026-11-11 10:00:00"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "task-1",
+   "title": "Send invoice to the bakery",
+   "project": "bakery-shop",
+   "due": "2026-12-09",
+   "status": "open",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-11-16 10:00:00",
+   "updated": "2026-11-21 10:00:00"
+  },
+  {
+   "id": "task-2",
+   "title": "Check the staging site",
+   "project": "harbor-website",
+   "due": "2026-12-11",
+   "status": "open",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-11-11 10:00:00",
+   "updated": "2026-11-13 10:00:00"
+  },
+  {
+   "id": "task-3",
+   "title": "Book rehearsal room",
+   "project": "second-album",
+   "due": "2026-12-12",
+   "status": "open",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-12-02 10:00:00",
+   "updated": "2026-12-11 10:00:00"
+  },
+  {
+   "id": "task-4",
+   "title": "Collect museum photos",
+   "project": "harbor-website",
+   "due": "2026-12-15",
+   "status": "open",
+   "assignee": "cowork",
+   "location": "/projects/harbor-website",
+   "note": "",
+   "created": "2026-11-30 10:00:00",
+   "updated": "2026-12-11 10:00:00"
+  },
+  {
+   "id": "task-5",
+   "title": "Write release notes",
+   "project": "ai-memory",
+   "due": "2026-12-23",
+   "status": "open",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-10-30 10:00:00",
+   "updated": "2026-11-01 10:00:00"
+  },
+  {
+   "id": "task-6",
+   "title": "Add CSV export",
+   "project": "ai-memory",
+   "due": null,
+   "status": "review",
+   "assignee": "code",
+   "location": "/code/ai-memory",
+   "mode": "build",
+   "done": "pnpm test passes",
+   "attempts": 2,
+   "branch": "claude/task-6",
+   "result": "Plan: add an export command.\nCommit 3f2a1bc: feat: add csv export\nTests passed.",
+   "note": "",
+   "created": "2026-11-04 10:00:00",
+   "updated": "2026-11-11 10:00:00"
+  },
+  {
+   "id": "task-7",
+   "title": "Update dependencies",
+   "project": "recipe-app",
+   "due": null,
+   "status": "review",
+   "assignee": "code",
+   "location": "/code/recipe-app",
+   "mode": "build",
+   "done": "build passes",
+   "attempts": 1,
+   "result": "Commit 9ab33de: chore: update dependencies\nWarning: hook/script configuration changed (package.json scripts).",
+   "note": "",
+   "created": "2026-12-04 10:00:00",
+   "updated": "2026-12-07 10:00:00"
+  },
+  {
+   "id": "task-8",
+   "title": "Refactor sensor reader",
+   "project": "garden-sensor",
+   "due": null,
+   "status": "waiting_limit",
+   "assignee": "code",
+   "location": "/code/garden-sensor",
+   "mode": "plan",
+   "attempts": 1,
+   "not_before": "2026-12-12T09:30:00",
+   "note": "",
+   "created": "2026-11-09 10:00:00",
+   "updated": "2026-11-23 10:00:00"
+  },
+  {
+   "id": "task-9",
+   "title": "Fix flaky test",
+   "project": "ai-memory",
+   "due": null,
+   "status": "error",
+   "assignee": "code",
+   "location": "/code/ai-memory",
+   "mode": "build",
+   "attempts": 3,
+   "result": "Error: tests failed three times.",
+   "note": "",
+   "created": "2026-12-02 10:00:00",
+   "updated": "2026-12-10 10:00:00"
+  },
+  {
+   "id": "task-10",
+   "title": "Plan sample pack cover",
+   "project": "sample-pack",
+   "due": null,
+   "status": "open",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-12-01 10:00:00",
+   "updated": "2026-12-11 10:00:00"
+  },
+  {
+   "id": "task-11",
+   "title": "Export mixes",
+   "project": "second-album",
+   "due": "2026-12-01",
+   "status": "done",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-11-09 10:00:00",
+   "updated": "2026-11-11 10:00:00"
+  },
+  {
+   "id": "task-12",
+   "title": "Migrate old posts",
+   "project": "harbor-website",
+   "due": null,
+   "status": "done",
+   "assignee": "code",
+   "location": "/projects/harbor-website",
+   "mode": "build",
+   "attempts": 1,
+   "result": "Commit 1c0ffee: feat: migrate posts\nMerged as 1c0ffee",
+   "note": "",
+   "created": "2026-10-31 10:00:00",
+   "updated": "2026-11-04 10:00:00"
+  },
+  {
+   "id": "task-13",
+   "title": "Rename repository",
+   "project": "recipe-app",
+   "due": null,
+   "status": "discarded",
+   "assignee": "user",
+   "note": "",
+   "created": "2026-11-22 10:00:00",
+   "updated": "2026-12-11 10:00:00"
+  }
+ ],
+ "log": [
+  {
+   "n": 1,
+   "ref": "harbor-website",
+   "date": "2026-07-17",
+   "text": "Updated plan",
+   "source": "app"
+  },
+  {
+   "n": 2,
+   "ref": "second-album",
+   "date": "2026-11-30",
+   "text": "Fixed a bug",
+   "source": "claude"
+  },
+  {
+   "n": 3,
+   "ref": "garden-sensor",
+   "date": "2026-11-05",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 4,
+   "ref": "ai-memory",
+   "date": "2026-10-26",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 5,
+   "ref": "ai-memory",
+   "date": "2026-11-17",
+   "text": "Decided on the layout",
+   "source": "app"
+  },
+  {
+   "n": 6,
+   "ref": "second-album",
+   "date": "2026-10-20",
+   "text": "Notes from meeting",
+   "source": null
+  },
+  {
+   "n": 7,
+   "ref": "ai-memory",
+   "date": "2026-08-14",
+   "text": "Notes from meeting",
+   "source": "claude"
+  },
+  {
+   "n": 8,
+   "ref": "sample-pack",
+   "date": "2026-10-09",
+   "text": "Fixed a bug",
+   "source": "claude"
+  },
+  {
+   "n": 9,
+   "ref": "bakery-shop",
+   "date": "2026-07-17",
+   "text": "Recorded vocals",
+   "source": null
+  },
+  {
+   "n": 10,
+   "ref": "ai-memory",
+   "date": "2026-08-19",
+   "text": "Recorded vocals",
+   "source": "app"
+  },
+  {
+   "n": 11,
+   "ref": "bakery-shop",
+   "date": "2026-08-02",
+   "text": "Updated plan",
+   "source": "claude"
+  },
+  {
+   "n": 12,
+   "ref": "ai-memory",
+   "date": "2026-11-03",
+   "text": "Notes from meeting",
+   "source": null
+  },
+  {
+   "n": 13,
+   "ref": "harbor-website",
+   "date": "2026-11-22",
+   "text": "Reviewed feedback",
+   "source": "claude"
+  },
+  {
+   "n": 14,
+   "ref": "ai-memory",
+   "date": "2026-07-12",
+   "text": "Notes from meeting",
+   "source": null
+  },
+  {
+   "n": 15,
+   "ref": "bakery-shop",
+   "date": "2026-11-18",
+   "text": "Recorded vocals",
+   "source": null
+  },
+  {
+   "n": 16,
+   "ref": "bakery-shop",
+   "date": "2026-11-26",
+   "text": "Recorded vocals",
+   "source": null
+  },
+  {
+   "n": 17,
+   "ref": "sample-pack",
+   "date": "2026-09-04",
+   "text": "Reviewed feedback",
+   "source": "app"
+  },
+  {
+   "n": 18,
+   "ref": "harbor-website",
+   "date": "2026-09-12",
+   "text": "Fixed a bug",
+   "source": "app"
+  },
+  {
+   "n": 19,
+   "ref": "harbor-website",
+   "date": "2026-11-26",
+   "text": "Sent draft",
+   "source": "claude"
+  },
+  {
+   "n": 20,
+   "ref": "clinic-portal",
+   "date": "2026-10-09",
+   "text": "Updated plan",
+   "source": null
+  },
+  {
+   "n": 21,
+   "ref": "harbor-website",
+   "date": "2026-11-21",
+   "text": "Fixed a bug",
+   "source": null
+  },
+  {
+   "n": 22,
+   "ref": "garden-sensor",
+   "date": "2026-07-24",
+   "text": "Recorded vocals",
+   "source": "claude"
+  },
+  {
+   "n": 23,
+   "ref": "garden-sensor",
+   "date": "2026-07-24",
+   "text": "Recorded vocals",
+   "source": null
+  },
+  {
+   "n": 24,
+   "ref": "ai-memory",
+   "date": "2026-09-05",
+   "text": "Sent draft",
+   "source": "claude"
+  },
+  {
+   "n": 25,
+   "ref": "bakery-shop",
+   "date": "2026-10-27",
+   "text": "Fixed a bug",
+   "source": "claude"
+  },
+  {
+   "n": 26,
+   "ref": "second-album",
+   "date": "2026-12-08",
+   "text": "Notes from meeting",
+   "source": "claude"
+  },
+  {
+   "n": 27,
+   "ref": "sample-pack",
+   "date": "2026-09-30",
+   "text": "Call with the client",
+   "source": "claude"
+  },
+  {
+   "n": 28,
+   "ref": "garden-sensor",
+   "date": "2026-07-28",
+   "text": "Reviewed feedback",
+   "source": "claude"
+  },
+  {
+   "n": 29,
+   "ref": "clinic-portal",
+   "date": "2026-08-02",
+   "text": "Call with the client",
+   "source": null
+  },
+  {
+   "n": 30,
+   "ref": "ai-memory",
+   "date": "2026-09-02",
+   "text": "Updated plan",
+   "source": null
+  },
+  {
+   "n": 31,
+   "ref": "garden-sensor",
+   "date": "2026-11-15",
+   "text": "Notes from meeting",
+   "source": null
+  },
+  {
+   "n": 32,
+   "ref": "harbor-website",
+   "date": "2026-10-24",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 33,
+   "ref": "harbor-website",
+   "date": "2026-10-31",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 34,
+   "ref": "second-album",
+   "date": "2026-11-28",
+   "text": "Decided on the layout",
+   "source": "app"
+  },
+  {
+   "n": 35,
+   "ref": "second-album",
+   "date": "2026-11-03",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 36,
+   "ref": "second-album",
+   "date": "2026-12-05",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 37,
+   "ref": "second-album",
+   "date": "2026-09-06",
+   "text": "Fixed a bug",
+   "source": "claude"
+  },
+  {
+   "n": 38,
+   "ref": "ai-memory",
+   "date": "2026-07-10",
+   "text": "Reviewed feedback",
+   "source": null
+  },
+  {
+   "n": 39,
+   "ref": "bakery-shop",
+   "date": "2026-11-12",
+   "text": "Notes from meeting",
+   "source": null
+  },
+  {
+   "n": 40,
+   "ref": "harbor-website",
+   "date": "2026-08-10",
+   "text": "Recorded vocals",
+   "source": "app"
+  },
+  {
+   "n": 41,
+   "ref": "clinic-portal",
+   "date": "2026-11-15",
+   "text": "Reviewed feedback",
+   "source": "claude"
+  },
+  {
+   "n": 42,
+   "ref": "harbor-website",
+   "date": "2026-10-31",
+   "text": "Call with the client",
+   "source": "claude"
+  },
+  {
+   "n": 43,
+   "ref": "ai-memory",
+   "date": "2026-09-10",
+   "text": "Fixed a bug",
+   "source": "app"
+  },
+  {
+   "n": 44,
+   "ref": "ai-memory",
+   "date": "2026-09-26",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 45,
+   "ref": "ai-memory",
+   "date": "2026-09-09",
+   "text": "Fixed a bug",
+   "source": "claude"
+  },
+  {
+   "n": 46,
+   "ref": "second-album",
+   "date": "2026-07-28",
+   "text": "Reviewed feedback",
+   "source": "claude"
+  },
+  {
+   "n": 47,
+   "ref": "second-album",
+   "date": "2026-10-23",
+   "text": "Sent draft",
+   "source": null
+  },
+  {
+   "n": 48,
+   "ref": "second-album",
+   "date": "2026-10-21",
+   "text": "Notes from meeting",
+   "source": "claude"
+  },
+  {
+   "n": 49,
+   "ref": "harbor-website",
+   "date": "2026-12-04",
+   "text": "Recorded vocals",
+   "source": null
+  },
+  {
+   "n": 50,
+   "ref": "sample-pack",
+   "date": "2026-10-23",
+   "text": "Reviewed feedback",
+   "source": null
+  },
+  {
+   "n": 51,
+   "ref": "ai-memory",
+   "date": "2026-09-09",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 52,
+   "ref": "bakery-shop",
+   "date": "2026-10-14",
+   "text": "Notes from meeting",
+   "source": "claude"
+  },
+  {
+   "n": 53,
+   "ref": "ai-memory",
+   "date": "2026-10-20",
+   "text": "Notes from meeting",
+   "source": "app"
+  },
+  {
+   "n": 54,
+   "ref": "harbor-website",
+   "date": "2026-06-27",
+   "text": "Reviewed feedback",
+   "source": "app"
+  },
+  {
+   "n": 55,
+   "ref": "bakery-shop",
+   "date": "2026-09-03",
+   "text": "Sent draft",
+   "source": null
+  },
+  {
+   "n": 56,
+   "ref": "clinic-portal",
+   "date": "2026-08-22",
+   "text": "Reviewed feedback",
+   "source": "app"
+  },
+  {
+   "n": 57,
+   "ref": "garden-sensor",
+   "date": "2026-08-15",
+   "text": "Updated plan",
+   "source": "app"
+  },
+  {
+   "n": 58,
+   "ref": "clinic-portal",
+   "date": "2026-10-29",
+   "text": "Fixed a bug",
+   "source": "app"
+  },
+  {
+   "n": 59,
+   "ref": "clinic-portal",
+   "date": "2026-07-13",
+   "text": "Notes from meeting",
+   "source": "claude"
+  },
+  {
+   "n": 60,
+   "ref": "second-album",
+   "date": "2026-07-12",
+   "text": "Notes from meeting",
+   "source": "claude"
+  },
+  {
+   "n": 61,
+   "ref": "clinic-portal",
+   "date": "2026-07-24",
+   "text": "Fixed a bug",
+   "source": "app"
+  },
+  {
+   "n": 62,
+   "ref": "harbor-website",
+   "date": "2026-06-28",
+   "text": "Decided on the layout",
+   "source": "claude"
+  },
+  {
+   "n": 63,
+   "ref": "garden-sensor",
+   "date": "2026-10-23",
+   "text": "Sent draft",
+   "source": "app"
+  },
+  {
+   "n": 64,
+   "ref": "sample-pack",
+   "date": "2026-10-18",
+   "text": "Recorded vocals",
+   "source": "claude"
+  },
+  {
+   "n": 65,
+   "ref": "second-album",
+   "date": "2026-09-19",
+   "text": "Recorded vocals",
+   "source": null
+  },
+  {
+   "n": 66,
+   "ref": "clinic-portal",
+   "date": "2026-11-26",
+   "text": "Reviewed feedback",
+   "source": null
+  },
+  {
+   "n": 67,
+   "ref": "second-album",
+   "date": "2026-08-01",
+   "text": "Updated plan",
+   "source": "claude"
+  },
+  {
+   "n": 68,
+   "ref": "ai-memory",
+   "date": "2026-11-03",
+   "text": "Call with the client",
+   "source": null
+  },
+  {
+   "n": 69,
+   "ref": "clinic-portal",
+   "date": "2026-07-09",
+   "text": "Call with the client",
+   "source": "claude"
+  },
+  {
+   "n": 70,
+   "ref": "clinic-portal",
+   "date": "2026-11-05",
+   "text": "Notes from meeting",
+   "source": "app"
+  },
+  {
+   "n": 71,
+   "ref": "studio-site",
+   "date": "2026-12-06",
+   "text": "Moved folder",
+   "source": "moves"
+  }
+ ],
+ "links": [
+  {
+   "a": "idea-1",
+   "b": "harbor-website",
+   "kind": "supports",
+   "note": ""
+  },
+  {
+   "a": "idea-2",
+   "b": "bakery-shop",
+   "kind": "supports",
+   "note": ""
+  },
+  {
+   "a": "clinic-portal",
+   "b": "old-intranet",
+   "kind": "replaces",
+   "note": "planned"
+  },
+  {
+   "a": "harbor-website",
+   "b": "studio-site",
+   "kind": "related",
+   "note": "same theme"
+  },
+  {
+   "a": "ai-memory",
+   "b": "garden-sensor",
+   "kind": "inspires",
+   "note": ""
+  },
+  {
+   "a": "idea-7",
+   "b": "ai-memory",
+   "kind": "part_of",
+   "note": ""
+  },
+  {
+   "a": "idea-4",
+   "b": "ai-memory",
+   "kind": "part_of",
+   "note": ""
+  },
+  {
+   "a": "sample-pack",
+   "b": "second-album",
+   "kind": "uses",
+   "note": "drum takes"
+  },
+  {
+   "a": "live-set",
+   "b": "second-album",
+   "kind": "uses",
+   "note": ""
+  }
+ ]
+}

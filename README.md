@@ -8,7 +8,7 @@ One SQLite file, a small MCP server without runtime dependencies (TypeScript, no
 - **MCP server** (stdio) with tools such as `overview`, `search`, `save_project`, `save_task`, `save_idea`, `log` and `link`.
 - **Task runner**: code tasks are worked on by Claude Code in the background, in a sandboxed git worktree; you review and merge.
 - **Weekly routine**: refreshes "last activity" from git and lets Claude tidy up ideas, learnings and links, with a report.
-- **Dashboard app** (`app/index.html`): projects, tasks, ideas, learnings, a relation graph and analysis charts; English or German UI.
+- **Dashboard app** (`app/`, built to `app/build/index.html`): projects, tasks, ideas, learnings, a relation graph and analysis charts; English or German UI.
 - **Folder check**: suggests moving project folders that do not match their status (never moves without approval).
 - **Backups**: daily SQLite copy + JSON, 30 days, plus `export/memory.json` as the always current state.
 

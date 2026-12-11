@@ -14,7 +14,7 @@
 | `server/` | MCP server (`server.ts`), data layer (`db.ts`), migrations (`migrate.ts`), config (`config.ts`), folder check (`moves.ts`), example data (`seed.ts`) |
 | `runner/` | task runner, see [runner](runner.md) |
 | `routine/` | weekly routine, reports in `routine/reports/` |
-| `app/index.html` | dashboard, see [app](app.md) |
+| `app/` | dashboard source (React); `app/build/index.html` is the published file, see [app](app.md) |
 | `backups/` | `memory-YYYY-MM-DD.db` + `.json` per day, kept 30 days; `memory-pre-v2-*.db` before a migration (kept) |
 | `export/memory.json` | always the current state (readable, git-friendly) |
 
