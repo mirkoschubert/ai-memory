@@ -96,11 +96,20 @@ function EgoGraph({ focus, onFocus }: { focus: string; onFocus: (id: string) => 
           strokeWidth={2}
           className="group-hover:[stroke-width:4] group-focus-visible:[stroke-width:5]"
         />
+        {/* Card-coloured plate behind the label so edges never run through it (width estimated from the text). */}
+        <rect
+          x={n.x - (cut(n.label).length * (center ? 8.6 : 7.2) + 8) / 2}
+          y={n.y + (center ? 17 : 13)}
+          width={cut(n.label).length * (center ? 8.6 : 7.2) + 8}
+          height={center ? 21 : 18}
+          rx={4}
+          className="fill-card"
+        />
         <text
           x={n.x}
           y={n.y + (center ? 32 : 26)}
           textAnchor="middle"
-          className={cn("fill-foreground stroke-card [paint-order:stroke] [stroke-linejoin:round] [stroke-width:5px]", center ? "text-[15px] font-semibold" : "text-[13px] group-focus-visible:underline")}
+          className={cn("fill-foreground stroke-card [paint-order:stroke] [stroke-linejoin:round] [stroke-width:8px]", center ? "text-[15px] font-semibold" : "text-[13px] group-focus-visible:underline")}
         >
           {cut(n.label)}
         </text>

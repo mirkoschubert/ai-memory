@@ -6,8 +6,8 @@ import { StatusBadge, ValueBar } from "@/components/common"
 import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { DeleteLearningDialog, MergeDialog } from "@/dialogs/confirm-dialogs"
-import { fmtDue, todayStr } from "@/lib/dates"
-import { areasOf, assigneeLabel, IDEA_OPEN, istLabel, KINDS, kindLabel, mergeBlock, pname, score, TST_ACTIVE, tstLabel } from "@/lib/domain"
+import { todayStr } from "@/lib/dates"
+import { areasOf, assigneeLabel, IDEA_OPEN, istLabel, KINDS, kindLabel, mergeBlock, pname, score, taskDue, TST_ACTIVE, tstLabel } from "@/lib/domain"
 import { tr } from "@/lib/i18n"
 import { useData, useStore } from "@/lib/store"
 import type { Idea, Learning, Task } from "@/lib/types"
@@ -53,10 +53,10 @@ function TaskLine({ t, onMerge }: { t: Task; onMerge: (t: Task) => void }) {
       <span
         className={cn(
           "col-span-full text-xs font-semibold sm:col-span-1",
-          over ? "text-red-600 dark:text-red-400" : "text-amber-700 dark:text-amber-400"
+          !act ? "font-normal text-muted-foreground" : over ? "text-red-600 dark:text-red-400" : "text-amber-700 dark:text-amber-400"
         )}
       >
-        {t.due ? fmtDue(t.due) : <span className="font-normal text-muted-foreground">{tr("no due date")}</span>}
+        {t.due ? taskDue(t) : <span className="font-normal text-muted-foreground">{tr("no due date")}</span>}
       </span>
       <div className="min-w-0">
         <div className="truncate">{t.title}</div>

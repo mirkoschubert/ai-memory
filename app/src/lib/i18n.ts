@@ -84,7 +84,7 @@ const DE: Record<string, string> = {
   '{d}: {n} entries':'{d}: {n} Einträge', 'up to 7 days':'≤ 7 Tage', '8-30 days':'8-30 Tage', '31-60 days':'31-60 Tage', '61-180 days':'61-180 Tage', 'over 180 days':'über 180 Tage',
   'Attention vs. priority':'Aufmerksamkeit gegen Priorität',
   'Log entries of the last 30 days per active project (without folder moves), sorted by priority. Red: high priority, but no movement.':'Log-Einträge der letzten 30 Tage je aktivem Projekt (ohne Ordner-Umzüge), sortiert nach Prio. Rot: hohe Prio, aber keine Bewegung.',
-  'No data yet.':'Noch keine Daten.', 'Activity':'Aktivität', 'Log entries per day, last 26 weeks':'Log-Einträge pro Tag, letzte 26 Wochen', ' - the memory has kept a log since {d}':' - das Gedächtnis führt Log seit {d}',
+  'No data yet.':'Noch keine Daten.', 'Activity':'Aktivität', 'Log entries per day, last {n} weeks':'Log-Einträge pro Tag, letzte {n} Wochen', ' - the memory has kept a log since {d}':' - das Gedächtnis führt Log seit {d}',
   'Activity calendar':'Aktivitäts-Kalender', 'less':'weniger', 'more (max. {n})':'mehr (max. {n})', 'Portfolio':'Portfolio', 'Projects per area by status.':'Projekte je Bereich nach Status.',
   'How long have active projects been idle?':'Wie lange ruhen aktive Projekte?', 'Days since last activity, only active or planned.':'Tage seit letzter Aktivität, nur aktiv oder geplant.',
   'Task throughput':'Aufgaben-Durchsatz', 'Per week':'Pro Woche', 'Open: {o}, overdue: {v}, avg. time to done: {d} d.':'Offen: {o}, überfällig: {v}, Ø Dauer bis erledigt: {d} T.',

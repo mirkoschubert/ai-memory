@@ -48,12 +48,22 @@ const GREY = "var(--color-zinc-500)"
 const AMBER = "var(--color-amber-500)"
 const VIOLET = "var(--color-violet-500)"
 
+const GAP = 3
+const MIN_CELL = 13
+const MAX_WEEKS = 53
+const MAX_CELL = 28
+
 function Heatmap() {
   const data = useData()
+  const [ref, { w }] = useSize<HTMLDivElement>()
+  // As many weeks as fit at the minimum cell size (up to a year); leftover width makes the cells grow.
+  const weeks = w ? Math.max(8, Math.min(MAX_WEEKS, Math.floor((w + GAP) / (MIN_CELL + GAP)))) : 26
+  const cell = w ? Math.max(MIN_CELL, Math.min(MAX_CELL, (w - GAP * (weeks - 1)) / weeks)) : MIN_CELL
+
   const dayCount: Record<string, number> = {}
   for (const l of data.log) dayCount[l.date] = (dayCount[l.date] || 0) + 1
   const start = weekStart(new Date())
-  start.setDate(start.getDate() - 7 * 25)
+  start.setDate(start.getDate() - 7 * (weeks - 1))
   const today = todayStr()
   const cells: [string, number][] = []
   let max = 1
@@ -69,12 +79,19 @@ function Heatmap() {
     <Box
       wide
       title={tr("Activity")}
-      sub={tr("Log entries per day, last 26 weeks") + (first ? tr(" - the memory has kept a log since {d}", { d: parseD(first).toLocaleDateString(locale()) }) : "") + "."}
+      sub={tr("Log entries per day, last {n} weeks", { n: weeks }) + (first ? tr(" - the memory has kept a log since {d}", { d: parseD(first).toLocaleDateString(locale()) }) : "") + "."}
     >
-      <div role="img" aria-label={tr("Activity calendar")} className="grid auto-cols-[13px] grid-flow-col grid-rows-[repeat(7,13px)] gap-[3px] overflow-x-auto pb-1">
-        {cells.map(([k, n]) => (
-          <i key={k} className={cn("rounded-[3px]", LEVELS[lvl(n)])} title={tr("{d}: {n} entries", { d: parseD(k).toLocaleDateString(locale()), n })} />
-        ))}
+      <div ref={ref}>
+        <div
+          role="img"
+          aria-label={tr("Activity calendar")}
+          className="grid grid-flow-col"
+          style={{ gap: GAP, gridTemplateRows: `repeat(7, ${cell}px)`, gridAutoColumns: `${cell}px` }}
+        >
+          {cells.map(([k, n]) => (
+            <i key={k} className={cn("rounded-[3px]", LEVELS[lvl(n)])} title={tr("{d}: {n} entries", { d: parseD(k).toLocaleDateString(locale()), n })} />
+          ))}
+        </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
         {tr("less")}

@@ -1,3 +1,4 @@
+import { fmtDate, fmtDue } from "./dates"
 import { tr } from "./i18n"
 import type { Assignee, IdeaStatus, Memory, Project, ProjectStatus, Task, TaskStatus } from "./types"
 
@@ -99,6 +100,8 @@ export function mergeBlock(t: Task): string | null {
 }
 export const commitMsgOf = (t: Task) =>
   [...(t.result || "").matchAll(/^Commit [0-9a-f]+: (.+)$/gm)].at(-1)?.[1] || `claude: ${t.id} ${t.title}`
+/** Due date of a task: relative ("today", "2 d overdue") while active, the plain date once closed. */
+export const taskDue = (t: Task) => (t.due ? (TST_ACTIVE.includes(t.status) ? fmtDue(t.due) : fmtDate(t.due)) : "")
 export const branchOf = (t: Task) => t.branch || `claude/${t.id}`
 
 // ---------- relations ----------

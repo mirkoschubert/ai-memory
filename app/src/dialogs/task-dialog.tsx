@@ -8,8 +8,7 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
-import { fmtDue } from "@/lib/dates"
-import { assigneeLabel, branchOf, mergeBlock, TST_ACTIVE, tstLabel } from "@/lib/domain"
+import { assigneeLabel, branchOf, mergeBlock, taskDue, TST_ACTIVE, tstLabel } from "@/lib/domain"
 import { locale, tr } from "@/lib/i18n"
 import { useData, useStore } from "@/lib/store"
 import type { Assignee, Memory, Task, TaskMode, TaskStatus } from "@/lib/types"
@@ -156,7 +155,7 @@ export function TaskDialog({ id }: { id: string | null }) {
             <>
               <StatusBadge status={t.status} label={tstLabel(t.status)} />
               <MetaPill>{assigneeLabel(data, t.assignee)}</MetaPill>
-              {t.due ? <MetaPill>{fmtDue(t.due)}</MetaPill> : null}
+              {t.due ? <MetaPill>{taskDue(t)}</MetaPill> : null}
               {t.assignee === "code" && t.attempts ? (
                 <MetaPill>{tr(t.attempts === 1 ? "{n} run" : "{n} runs", { n: t.attempts })}</MetaPill>
               ) : null}
