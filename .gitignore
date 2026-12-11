@@ -1,0 +1,15 @@
+# Runtime state (never versioned)
+memory.db
+memory.db-*
+backups/
+routine/reports/
+runner/logs/
+runner/lock
+runner/trigger
+runner/launchd.err
+runner/launchd.out
+.DS_Store
+moves/
+node_modules/
+memory.db*
+export/

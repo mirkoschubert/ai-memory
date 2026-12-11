@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>de.mirkoschubert.ai-memory.weekly</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>/Users/mirkoschubert/Projects/ai-memory/routine/weekly.sh</string></array>
+  <!-- Sonntag 18:23 -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>18</integer><key>Minute</key><integer>23</integer></dict>
+  <key>StandardErrorPath</key><string>/Users/mirkoschubert/Projects/ai-memory/routine/reports/launchd.err</string>
+</dict>
+</plist>
